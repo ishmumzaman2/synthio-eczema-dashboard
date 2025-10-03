@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "title": "AI Customer Engagement Workflow",
+    "description": "Customer journey from intake to subscription",
+    "lastUpdated": "2024-01-15T10:00:00Z"
+  },
+  "workflow": {
+    "nodes": [
+      {
+        "id": "intake_form",
+        "label": "Intake form filled",
+        "description": "Customer completes initial intake form with health information",
+        "type": "start",
+        "category": "acquisition",
+        "position": { "x": 400, "y": 100 },
+        "style": { "shape": "rounded-rectangle", "color": "#3B82F6" }
+      },
+      {
+        "id": "ai_screening",
+        "label": "AI screening call",
+        "description": "Automated AI call to screen customer eligibility",
+        "type": "process",
+        "category": "qualification",
+        "position": { "x": 400, "y": 280 },
+        "style": { "shape": "rectangle", "color": "#6B7280" }
+      },
+      {
+        "id": "sample_1_shipped",
+        "label": "Sample #1 shipped",
+        "description": "First product sample shipped to qualified customers",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 460 },
+        "style": { "shape": "rectangle", "color": "#10B981" }
+      },
+      {
+        "id": "no_action",
+        "label": "No further action",
+        "description": "Customer did not qualify or opted out",
+        "type": "end",
+        "category": "exit",
+        "position": { "x": 600, "y": 460 },
+        "style": { "shape": "rectangle", "color": "#EF4444" }
+      },
+      {
+        "id": "text_checkin_1a",
+        "label": "Text/call check-in #1",
+        "description": "First follow-up communication after sample shipment",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 640 }
+      },
+      {
+        "id": "text_checkin_2a",
+        "label": "Text/call check-in #2",
+        "description": "Second follow-up communication",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 820 }
+      },
+      {
+        "id": "ai_review_1",
+        "label": "AI call for product Review",
+        "description": "AI-powered call to gather product feedback",
+        "type": "action",
+        "category": "feedback",
+        "position": { "x": 200, "y": 1000 }
+      },
+      {
+        "id": "sample_2_shipped",
+        "label": "Sample #2 shipped",
+        "description": "Second product sample for continued engagement",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 1180 }
+      },
+      {
+        "id": "text_checkin_1b",
+        "label": "Text/call check-in #1",
+        "description": "First follow-up for second sample",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 1360 }
+      },
+      {
+        "id": "text_checkin_2b",
+        "label": "Text/call check-in #2",
+        "description": "Second follow-up for second sample",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 200, "y": 1540 }
+      },
+      {
+        "id": "ai_review_2",
+        "label": "AI call for product Review",
+        "description": "Second AI review call for deeper feedback",
+        "type": "action",
+        "category": "feedback",
+        "position": { "x": 200, "y": 1720 }
+      },
+      {
+        "id": "promo_text",
+        "label": "Text with promo code for subscription",
+        "description": "Final conversion attempt with promotional offer",
+        "type": "process",
+        "category": "conversion",
+        "position": { "x": 200, "y": 1900 }
+      },
+      {
+        "id": "subscribing",
+        "label": "Subscribing customer",
+        "description": "Customer successfully converted to paid subscription",
+        "type": "success",
+        "category": "conversion",
+        "position": { "x": 50, "y": 2080 }
+      },
+      {
+        "id": "lost_customer",
+        "label": "Lost customer",
+        "description": "Customer did not convert and left the funnel",
+        "type": "end",
+        "category": "exit",
+        "position": { "x": 350, "y": 2080 }
+      }
+    ],
+    "connections": [
+      {
+        "id": "intake_to_screening",
+        "from": "intake_form",
+        "to": "ai_screening",
+        "label": "Qualified leads",
+        "conditions": ["form_complete", "basic_eligibility"]
+      },
+      {
+        "id": "screening_to_sample",
+        "from": "ai_screening",
+        "to": "sample_1_shipped",
+        "label": "Approved by AI",
+        "conditions": ["ai_approval", "address_verified"]
+      },
+      {
+        "id": "screening_to_no_action",
+        "from": "ai_screening",
+        "to": "no_action",
+        "label": "Not qualified",
+        "conditions": ["ai_rejection", "customer_declined"]
+      },
+      {
+        "id": "sample1_to_checkin1a",
+        "from": "sample_1_shipped",
+        "to": "text_checkin_1a",
+        "label": "Sample delivered"
+      },
+      {
+        "id": "checkin1a_to_checkin2a",
+        "from": "text_checkin_1a",
+        "to": "text_checkin_2a",
+        "label": "Responded to contact"
+      },
+      {
+        "id": "checkin2a_to_review1",
+        "from": "text_checkin_2a",
+        "to": "ai_review_1",
+        "label": "Willing to review"
+      },
+      {
+        "id": "review1_to_sample2",
+        "from": "ai_review_1",
+        "to": "sample_2_shipped",
+        "label": "Positive review"
+      },
+      {
+        "id": "sample2_to_checkin1b",
+        "from": "sample_2_shipped",
+        "to": "text_checkin_1b",
+        "label": "Sample delivered"
+      },
+      {
+        "id": "checkin1b_to_checkin2b",
+        "from": "text_checkin_1b",
+        "to": "text_checkin_2b",
+        "label": "Continued engagement"
+      },
+      {
+        "id": "checkin2b_to_review2",
+        "from": "text_checkin_2b",
+        "to": "ai_review_2",
+        "label": "Willing for second review"
+      },
+      {
+        "id": "review2_to_promo",
+        "from": "ai_review_2",
+        "to": "promo_text",
+        "label": "Ready for conversion"
+      },
+      {
+        "id": "promo_to_subscribing",
+        "from": "promo_text",
+        "to": "subscribing",
+        "label": "Converted",
+        "style": { "color": "#10B981", "weight": "bold" }
+      },
+      {
+        "id": "promo_to_lost",
+        "from": "promo_text",
+        "to": "lost_customer",
+        "label": "Declined offer",
+        "style": { "color": "#EF4444", "dash": "dashed" }
+      }
+    ]
+  },
+  "analytics": {
+    "keyMetrics": {
+      "dropoffPoints": [
+        {
+          "step": "ai_screening_to_sample",
+          "reason": "AI rejection or customer decline"
+        },
+        {
+          "step": "promo_to_lost",
+          "reason": "Final conversion failure"
+        }
+      ]
+    },
+    "categories": {
+      "acquisition": ["intake_form"],
+      "qualification": ["ai_screening"],
+      "engagement": [
+        "sample_1_shipped",
+        "text_checkin_1a",
+        "text_checkin_2a",
+        "sample_2_shipped",
+        "text_checkin_1b",
+        "text_checkin_2b"
+      ],
+      "feedback": ["ai_review_1", "ai_review_2"],
+      "conversion": ["promo_text", "subscribing"],
+      "exit": ["no_action", "lost_customer"]
+    }
+  }
+}

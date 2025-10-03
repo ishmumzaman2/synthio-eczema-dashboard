@@ -1,0 +1,44 @@
+{
+  "customer_id": "CUST002",
+  "events": [
+    {
+      "id": "CUST002-2025-08-10-form",
+      "type": "form_submitted",
+      "timestamp": "2025-08-10T08:30:00Z",
+      "title": "Form submitted",
+      "summary": "Lead captured via Reddit campaign form"
+    },
+    {
+      "id": "CUST002-2025-08-10-call-in",
+      "type": "call_incoming",
+      "timestamp": "2025-08-10T09:10:00Z",
+      "title": "AI screening call (inbound)",
+      "summary": "Customer called AI agent",
+      "direction": "inbound",
+      "recording_url": "https://example.com/recording3.mp3"
+    },
+    {
+      "id": "CUST002-2025-08-10-ai-screening",
+      "type": "ai_screening",
+      "timestamp": "2025-08-10T09:12:00Z",
+      "title": "AI screening assessment",
+      "summary": "Did not meet eligibility criteria"
+    },
+    {
+      "id": "CUST002-2025-08-10-stage-updated",
+      "type": "stage_updated",
+      "timestamp": "2025-08-10T09:13:00Z",
+      "title": "Stage updated",
+      "summary": "Marked as Not Eligible",
+      "details": { "previous_stage": "form_submitted", "new_stage": "not_eligible" }
+    },
+    {
+      "id": "CUST002-2025-08-10-sms-outcome",
+      "type": "sms_sent",
+      "timestamp": "2025-08-10T09:20:00Z",
+      "title": "Outcome SMS sent",
+      "summary": "Informed of decision and next steps"
+    }
+  ]
+}
+

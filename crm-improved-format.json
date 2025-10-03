@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "title": "AI Rep Engagement Workflow",
+    "description": "Healthcare provider outreach and engagement tracking",
+    "lastUpdated": "2024-01-15T10:00:00Z"
+  },
+  "filters": [
+    {
+      "id": "yesterday",
+      "label": "Yesterday",
+      "description": "Data from the last 24 hours"
+    },
+    {
+      "id": "last_3_days", 
+      "label": "Last 3 Days",
+      "description": "Data from the last 3 days"
+    },
+    {
+      "id": "last_week",
+      "label": "Last Week", 
+      "description": "Data from the last 7 days"
+    },
+    {
+      "id": "last_month",
+      "label": "Last Month",
+      "description": "Data from the last 30 days"
+    },
+    {
+      "id": "overall",
+      "label": "Overall",
+      "description": "All-time data"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "call_frontdesk",
+        "label": "Call to frontdesk",
+        "description": "Initial call to clinic's main number",
+        "type": "start",
+        "category": "outreach",
+        "position": { "x": 400, "y": 100 },
+        "script": "• Initiate a call to the clinic's main number\n• Use friendly, professional language to ask for the office manager or relevant staff member\n• Confirm this is the correct location for the target HCP"
+      },
+      {
+        "id": "pickup",
+        "label": "Pickup",
+        "description": "Call was answered by staff",
+        "type": "process",
+        "category": "contact",
+        "position": { "x": 200, "y": 270 },
+        "script": "Nexa introduces itself as follows:\n\"Hi, this is Nexa, an AI digital rep calling on behalf of Kiwi Biosciences.\"\n\nIt then explains the purpose of the call — typically to schedule a lunch & learn, share educational materials, or offer samples. The tone is respectful, clear, and friendly."
+      },
+      {
+        "id": "voicemail",
+        "label": "Unanswered + Voicemail",
+        "description": "Call went to voicemail",
+        "type": "process",
+        "category": "contact",
+        "position": { "x": 600, "y": 270 },
+        "script": "Nexa leaves a voicemail using this intro:\n\"Hi, this is Nexa, an AI digital rep calling on behalf of Kiwi Biosciences…\"\n\nThe message is concise, mentions the reason for outreach, and provides a callback number or a way to respond."
+      },
+      {
+        "id": "meeting_booked",
+        "label": "Interested in appointment",
+        "description": "HCP agreed to meeting",
+        "type": "success",
+        "category": "conversion",
+        "position": { "x": 0, "y": 450 },
+        "script": "After introducing itself, Nexa proposes a few time slots for a potential meeting with Jocelyn. Once interest is confirmed, Nexa sends the details to Jocelyn via CRM or calendar integration."
+      },
+      {
+        "id": "not_interested_appointment",
+        "label": "Not interested in appointment",
+        "description": "HCP declined meeting but could want samples",
+        "type": "process",
+        "category": "engagement",
+        "position": { "x": 240, "y": 450 },
+        "script": "Nexa responds gracefully:\n\"Totally understand. Would it be alright if I sent over a few samples for your team to review instead?\""
+      },
+      {
+        "id": "return_redirect",
+        "label": "Returned & redirected to Jocelyn",
+        "description": "Callback routed to human rep",
+        "type": "process",
+        "category": "handoff",
+        "position": { "x": 480, "y": 530 },
+        "script": "If the office calls back after hearing Nexa's voicemail, and asks to speak with a human rep, the call is routed or handed off to Jocelyn. Nexa logs this outcome and ensures a smooth handoff."
+      },
+      {
+        "id": "no_return",
+        "label": "Not returned, retry",
+        "description": "No callback received, will retry",
+        "type": "process",
+        "category": "retry",
+        "position": { "x": 760, "y": 530 },
+        "script": "• No response was received after voicemail\n• Wait for a defined cooldown period, then re-enter this HCP into the calling pool\n• Vary the time of day for the next outreach attempt"
+      },
+      {
+        "id": "interested_samples",
+        "label": "Interested in samples",
+        "description": "HCP requested product samples",
+        "type": "success",
+        "category": "conversion",
+        "position": { "x": 80, "y": 670 },
+        "script": "Nexa confirms:\n\"Great — I'll make sure a sample kit is sent over to the address on file. Let me know if there's anything else we can share.\"\n\nIt then triggers the sample request internally."
+      },
+      {
+        "id": "not_interested_samples",
+        "label": "Not interested in samples",
+        "description": "HCP declined all engagement",
+        "type": "end",
+        "category": "exit",
+        "position": { "x": 320, "y": 670 },
+        "script": "Nexa thanks them for their time and marks the HCP as uninterested for now, pausing further outreach for a defined cooling-off period."
+      }
+    ],
+    "connections": [
+      {
+        "id": "call_to_pickup",
+        "from": "call_frontdesk",
+        "to": "pickup",
+        "label": "Answered",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "call_to_voicemail",
+        "from": "call_frontdesk",
+        "to": "voicemail",
+        "label": "No answer",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "pickup_to_meeting",
+        "from": "pickup",
+        "to": "meeting_booked",
+        "label": "Wants meeting",
+        "style": { "color": "#10b981", "weight": "bold" }
+      },
+      {
+        "id": "pickup_to_not_interested",
+        "from": "pickup",
+        "to": "not_interested_appointment",
+        "label": "Declines meeting",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "voicemail_to_return",
+        "from": "voicemail",
+        "to": "return_redirect",
+        "label": "Called back",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "voicemail_to_no_return",
+        "from": "voicemail",
+        "to": "no_return",
+        "label": "No callback",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "not_interested_to_samples",
+        "from": "not_interested_appointment",
+        "to": "interested_samples",
+        "label": "Wants samples",
+        "style": { "color": "#10b981", "weight": "bold" }
+      },
+      {
+        "id": "not_interested_to_decline",
+        "from": "not_interested_appointment",
+        "to": "not_interested_samples",
+        "label": "No interest",
+        "style": { "color": "#6b7280" }
+      },
+      {
+        "id": "retry_loop",
+        "from": "no_return",
+        "to": "call_frontdesk",
+        "label": "Retry later",
+        "style": { "color": "#f59e0b", "dash": "dashed" }
+      }
+    ]
+  },
+  "metrics": {
+    "yesterday": {
+      "call_frontdesk": { "current": 100, "total": 100 },
+      "pickup": { "current": 45, "total": 100 },
+      "voicemail": { "current": 55, "total": 100 },
+      "meeting_booked": { "current": 8, "total": 45 },
+      "not_interested_appointment": { "current": 37, "total": 45 },
+      "return_redirect": { "current": 20, "total": 55 },
+      "no_return": { "current": 35, "total": 55 },
+      "interested_samples": { "current": 12, "total": 37 },
+      "not_interested_samples": { "current": 25, "total": 37 }
+    },
+    "last_3_days": {
+      "call_frontdesk": { "current": 250, "total": 250 },
+      "pickup": { "current": 120, "total": 250 },
+      "voicemail": { "current": 130, "total": 250 },
+      "meeting_booked": { "current": 28, "total": 120 },
+      "not_interested_appointment": { "current": 92, "total": 120 },
+      "return_redirect": { "current": 50, "total": 130 },
+      "no_return": { "current": 80, "total": 130 },
+      "interested_samples": { "current": 40, "total": 92 },
+      "not_interested_samples": { "current": 52, "total": 92 }
+    },
+    "last_week": {
+      "call_frontdesk": { "current": 500, "total": 500 },
+      "pickup": { "current": 260, "total": 500 },
+      "voicemail": { "current": 240, "total": 500 },
+      "meeting_booked": { "current": 60, "total": 260 },
+      "not_interested_appointment": { "current": 200, "total": 260 },
+      "return_redirect": { "current": 90, "total": 240 },
+      "no_return": { "current": 150, "total": 240 },
+      "interested_samples": { "current": 90, "total": 200 },
+      "not_interested_samples": { "current": 110, "total": 200 }
+    },
+    "last_month": {
+      "call_frontdesk": { "current": 2000, "total": 2000 },
+      "pickup": { "current": 1100, "total": 2000 },
+      "voicemail": { "current": 900, "total": 2000 },
+      "meeting_booked": { "current": 210, "total": 1100 },
+      "not_interested_appointment": { "current": 890, "total": 1100 },
+      "return_redirect": { "current": 350, "total": 900 },
+      "no_return": { "current": 550, "total": 900 },
+      "interested_samples": { "current": 310, "total": 890 },
+      "not_interested_samples": { "current": 580, "total": 890 }
+    },
+    "overall": {
+      "call_frontdesk": { "current": 6000, "total": 6000 },
+      "pickup": { "current": 3200, "total": 6000 },
+      "voicemail": { "current": 2800, "total": 6000 },
+      "meeting_booked": { "current": 620, "total": 3200 },
+      "not_interested_appointment": { "current": 2580, "total": 3200 },
+      "return_redirect": { "current": 1200, "total": 2800 },
+      "no_return": { "current": 1600, "total": 2800 },
+      "interested_samples": { "current": 910, "total": 2580 },
+      "not_interested_samples": { "current": 1670, "total": 2580 }
+    }
+  },
+  "summary_cards": {
+    "yesterday": {
+      "total_hcps": 100,
+      "contacted": 45,
+      "meetings_booked": 8,
+      "samples_sent": 12,
+      "uninterested_or_unavailable": 25
+    },
+    "last_3_days": {
+      "total_hcps": 250,
+      "contacted": 120,
+      "meetings_booked": 28,
+      "samples_sent": 40,
+      "uninterested_or_unavailable": 60
+    },
+    "last_week": {
+      "total_hcps": 500,
+      "contacted": 260,
+      "meetings_booked": 60,
+      "samples_sent": 90,
+      "uninterested_or_unavailable": 110
+    },
+    "last_month": {
+      "total_hcps": 2000,
+      "contacted": 1100,
+      "meetings_booked": 210,
+      "samples_sent": 310,
+      "uninterested_or_unavailable": 450
+    },
+    "overall": {
+      "total_hcps": 6000,
+      "contacted": 3200,
+      "meetings_booked": 620,
+      "samples_sent": 910,
+      "uninterested_or_unavailable": 1200
+    }
+  }
+}

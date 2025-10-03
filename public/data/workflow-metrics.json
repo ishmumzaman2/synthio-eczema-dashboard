@@ -1,0 +1,131 @@
+{
+  "timestamp": "2024-01-15T10:30:00Z",
+  "filters": [
+    { "id": "yesterday", "label": "Yesterday" },
+    { "id": "last_3_days", "label": "Last 3 days" },
+    { "id": "last_week", "label": "Last week" },
+    { "id": "last_month", "label": "Last month" },
+    { "id": "overall", "label": "Overall" }
+  ],
+  "card_metrics": [
+    {
+      "id": "workflow_overview",
+      "title": "Workflow Overview",
+      "metrics": [
+        {
+          "label": "Intake Forms",
+          "node_id": "intake_form",
+          "format": "number"
+        },
+        {
+          "label": "AI Screenings",
+          "node_id": "ai_screening",
+          "format": "number"
+        },
+        {
+          "label": "Samples Shipped",
+          "node_id": "sample_1_shipped",
+          "format": "number"
+        }
+      ]
+    },
+    {
+      "id": "customer_outcomes",
+      "title": "Customer Outcomes",
+      "metrics": [
+        {
+          "label": "Reviews Obtained (Round 1)",
+          "node_id": "ai_review_1",
+          "format": "number"
+        },
+        {
+          "label": "Reviews Obtained (Round 2)",
+          "node_id": "ai_review_2",
+          "format": "number"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "yesterday": {
+      "intake_form": 20,
+      "ai_screening": 18,
+      "sample_1_shipped": 14,
+      "no_action": 4,
+      "text_checkin_1a": 12,
+      "text_checkin_2a": 10,
+      "ai_review_1": 8,
+      "sample_2_shipped": 6,
+      "text_checkin_1b": 5,
+      "text_checkin_2b": 4,
+      "ai_review_2": 3,
+      "promo_text": 3,
+      "subscribing": 2,
+      "lost_customer": 1
+    },
+    "last_3_days": {
+      "intake_form": 65,
+      "ai_screening": 58,
+      "sample_1_shipped": 45,
+      "no_action": 13,
+      "text_checkin_1a": 38,
+      "text_checkin_2a": 32,
+      "ai_review_1": 26,
+      "sample_2_shipped": 20,
+      "text_checkin_1b": 17,
+      "text_checkin_2b": 14,
+      "ai_review_2": 11,
+      "promo_text": 10,
+      "subscribing": 7,
+      "lost_customer": 3
+    },
+    "last_week": {
+      "intake_form": 150,
+      "ai_screening": 135,
+      "sample_1_shipped": 108,
+      "no_action": 27,
+      "text_checkin_1a": 92,
+      "text_checkin_2a": 78,
+      "ai_review_1": 65,
+      "sample_2_shipped": 52,
+      "text_checkin_1b": 45,
+      "text_checkin_2b": 38,
+      "ai_review_2": 32,
+      "promo_text": 28,
+      "subscribing": 18,
+      "lost_customer": 10
+    },
+    "last_month": {
+      "intake_form": 420,
+      "ai_screening": 378,
+      "sample_1_shipped": 302,
+      "no_action": 76,
+      "text_checkin_1a": 257,
+      "text_checkin_2a": 218,
+      "ai_review_1": 182,
+      "sample_2_shipped": 146,
+      "text_checkin_1b": 125,
+      "text_checkin_2b": 105,
+      "ai_review_2": 89,
+      "promo_text": 78,
+      "subscribing": 52,
+      "lost_customer": 26
+    },
+    "overall": {
+      "intake_form": 510,
+      "ai_screening": 468,
+      "sample_1_shipped": 374,
+      "no_action": 94,
+      "text_checkin_1a": 318,
+      "text_checkin_2a": 270,
+      "ai_review_1": 225,
+      "sample_2_shipped": 180,
+      "text_checkin_1b": 153,
+      "text_checkin_2b": 130,
+      "ai_review_2": 110,
+      "promo_text": 96,
+      "subscribing": 64,
+      "lost_customer": 32
+    }
+  }
+}

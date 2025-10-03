@@ -1,0 +1,113 @@
+{
+  "customers": [
+    {
+      "id": "CUST001",
+      "name": "John Doe",
+      "screening_result": {
+        "label": "Screening Result",
+        "value": "Eligible"
+      },
+      "last_contacted": {
+        "label": "Last Contacted",
+        "timestamp": "2025-08-12T14:35:00Z"
+      },
+      "current_status": {
+        "label": "Current Status",
+        "value": "Review Pending"
+      },
+      "tabs": {
+        "overall": {
+          "title": "Overall",
+          "call_summary": {
+            "title": "Call Summary",
+            "markdown_content": "## Customer Engagement Summary\n\n**Customer:** John Doe  \n**Status:** Active Review Process\n\n### Key Highlights\n- ✅ **Screening Call Completed** - Customer confirmed eczema diagnosis and showed interest\n- 📦 **Sample Shipped** - Starter kit delivered on August 11th\n- 💬 **Follow-up Engaged** - Customer responded positively to check-in messages\n- ⭐ **Review Obtained** - Positive feedback received: \"Product was soothing and reduced irritation\"\n\n### Next Steps\n- Schedule second AI review call\n- Prepare sample #2 for shipment\n- Continue engagement sequence\n\n### Overall Assessment\n**Highly engaged customer with positive initial response. Strong candidate for conversion.**"
+          }
+        },
+        "internal": {
+          "title": "Internal",
+          "conversations_summary": [
+            {
+              "date": "2025-08-10",
+              "summary": "AI nurse screening call - confirmed eczema diagnosis.",
+              "type": "call",
+              "recording_url": "https://example.com/recording1.mp3"
+            },
+            {
+              "date": "2025-08-11",
+              "summary": "Follow-up SMS sent for review collection.",
+              "type": "sms"
+            }
+          ],
+          "reviews_obtained": [
+            {
+              "date": "2025-08-12",
+              "review_text": "Product was soothing and reduced irritation."
+            }
+          ],
+          "call_recordings": [
+            {
+              "title": "Initial Screening Call",
+              "description": "Verification of eczema condition and consent",
+              "recording_url": "https://example.com/recording1.mp3",
+              "transcript": "Hello John, we are calling to confirm...",
+              "summary": "Confirmed diagnosis and willingness to participate."
+            },
+            {
+              "title": "Follow-Up Review Call",
+              "description": "Request for product feedback",
+              "recording_url": "https://example.com/recording2.mp3",
+              "transcript": "Hi John, did you try the starter kit?",
+              "summary": "Collected review and noted improvement."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CUST002",
+      "name": "Jane Smith",
+      "screening_result": {
+        "label": "Screening Result",
+        "value": "Not Eligible"
+      },
+      "last_contacted": {
+        "label": "Last Contacted",
+        "timestamp": "2025-08-10T10:15:00Z"
+      },
+      "current_status": {
+        "label": "Current Status",
+        "value": "Screening Failed"
+      },
+      "tabs": {
+        "overall": {
+          "title": "Overall",
+          "call_summary": {
+            "title": "Call Summary",
+            "markdown_content": "## Customer Engagement Summary\n\n**Customer:** Jane Smith  \n**Status:** Not Eligible\n\n### Key Highlights\n- ❌ **Screening Call Completed** - Customer did not meet eligibility criteria\n- 🔍 **Condition Assessment** - Reported symptoms do not align with target condition\n- 📋 **Documentation Complete** - All screening requirements fulfilled\n\n### Outcome\n**Customer does not qualify for the program based on current eligibility criteria.**\n\n### Next Steps\n- No further action required\n- Customer informed of decision\n- File marked as closed"
+          }
+        },
+        "internal": {
+          "title": "Internal",
+          "conversations_summary": [
+            {
+              "date": "2025-08-10",
+              "summary": "Screening call - criteria not met.",
+              "type": "call",
+              "recording_url": "https://example.com/recording3.mp3"
+            }
+          ],
+          "reviews_obtained": [],
+          "call_recordings": [
+            {
+              "title": "Screening Call",
+              "description": "Verification of eczema condition",
+              "recording_url": "https://example.com/recording3.mp3",
+              "transcript": "Hi Jane, thank you for your time...",
+              "summary": "Did not meet eligibility criteria."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "customer_id": "CUST001",
+  "events": [
+    {
+      "id": "CUST001-2025-08-10-form",
+      "type": "form_submitted",
+      "timestamp": "2025-08-10T09:00:00Z",
+      "title": "Form submitted",
+      "summary": "Lead captured via LinkedIn campaign form"
+    },
+    {
+      "id": "CUST001-2025-08-10-sms-intro",
+      "type": "sms_sent",
+      "timestamp": "2025-08-10T09:01:00Z",
+      "title": "Intro SMS sent",
+      "summary": "Welcome message with next steps"
+    },
+    {
+      "id": "CUST001-2025-08-10-call-in",
+      "type": "call_incoming",
+      "timestamp": "2025-08-10T10:15:00Z",
+      "title": "AI screening call (inbound)",
+      "summary": "Customer called AI agent",
+      "direction": "inbound",
+      "recording_url": "https://example.com/recording1.mp3"
+    },
+    {
+      "id": "CUST001-2025-08-10-ai-screening",
+      "type": "ai_screening",
+      "timestamp": "2025-08-10T10:16:00Z",
+      "title": "AI screening assessment",
+      "summary": "Symptoms consistent with eczema"
+    },
+    {
+      "id": "CUST001-2025-08-11-order-placed",
+      "type": "order_placed",
+      "timestamp": "2025-08-11T12:00:00Z",
+      "title": "Sample #1 order placed",
+      "summary": "Starter kit order placed"
+    },
+    {
+      "id": "CUST001-2025-08-12-fulfilled",
+      "type": "order_fulfilled",
+      "timestamp": "2025-08-12T18:25:00Z",
+      "title": "Order fulfilled",
+      "summary": "Shipment created with tracking",
+      "details": { "carrier": "UPS", "tracking": "1Z999AA10123456784" }
+    },
+    {
+      "id": "CUST001-2025-08-13-delivered",
+      "type": "order_delivered",
+      "timestamp": "2025-08-13T16:20:00Z",
+      "title": "Delivered",
+      "summary": "Package delivered"
+    },
+    {
+      "id": "CUST001-2025-08-14-sms-checkin1",
+      "type": "sms_sent",
+      "timestamp": "2025-08-14T09:00:00Z",
+      "title": "Check-in #1",
+      "summary": "Any side effects? How are you feeling?"
+    },
+    {
+      "id": "CUST001-2025-08-16-webhook-transcript",
+      "type": "webhook_received",
+      "timestamp": "2025-08-16T11:00:00Z",
+      "title": "Call transcript received",
+      "summary": "AI call to collect product feedback",
+      "transcript": "Customer reported soothing and reduced irritation."
+    },
+    {
+      "id": "CUST001-2025-08-16-review",
+      "type": "review_captured",
+      "timestamp": "2025-08-16T11:05:00Z",
+      "title": "Review captured",
+      "summary": "Positive initial feedback"
+    }
+  ]
+}
+
