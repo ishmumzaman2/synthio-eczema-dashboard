@@ -5,7 +5,6 @@ Why: Improves usability and aligns with sharing specific customer journeys durin
 Purpose: Route changes allow CRM to auto-select a customer and preload their timeline when navigated directly.
 */
 
-import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { SideBar } from './components/SideBar'
 import { Dashboard } from './components/Dashboard'
